@@ -89,9 +89,9 @@ Application failures carry a JSON `code` and `message`. HTTP framework rejection
 ## CLI equivalents
 
 ```sh
-target/release/merge-lab inspect original.docx > inspection.json
-target/release/merge-lab prepare original.docx mapping.json -o prepared-2.docx
-target/release/merge-lab render prepared-2.docx data.json --format pdf -o proof-2.pdf
+target/release/paperrun inspect original.docx > inspection.json
+target/release/paperrun prepare original.docx mapping.json -o prepared-2.docx
+target/release/paperrun render prepared-2.docx data.json --format pdf -o proof-2.pdf
 ```
 
 The CLI reads local files, uses the same native worker as the HTTP service and refuses to overwrite existing output.

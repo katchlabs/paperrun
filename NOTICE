@@ -1,5 +1,5 @@
-Merge Lab
-Copyright 2026 Merge Lab contributors
+PaperRun
+Copyright 2026 PaperRun contributors
 
 The project source is licensed under the Apache License, Version 2.0.
 
@@ -9,5 +9,5 @@ Digitized data copyright (c) 2010 Google Corporation
 with Reserved Font Arimo, Tinos and Cousine.
 Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
 
-Merge Lab uses the independent docx-templating, docxide-pdf and Hayro
+PaperRun uses the independent docx-templating, docxide-pdf and Hayro
 projects. See THIRD_PARTY.md and Cargo.lock for dependencies.

@@ -1,6 +1,6 @@
 # Security policy
 
-Merge Lab is a pre-release document processor. Use trusted files in a local or isolated environment. The current development branch is the supported target for reports.
+PaperRun is a pre-release document processor. Use trusted files in a local or isolated environment. The current development branch is the supported target for reports.
 
 ## Report privately
 

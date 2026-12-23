@@ -1,4 +1,4 @@
-//! End-to-end and failure-scenario tests for `merge-core`.
+//! End-to-end and failure-scenario tests for `paperrun-core`.
 //!
 //! Recorded failure scenarios exercised in this suite (per AGENTS.md):
 //! 1. Package & ZIP safety: empty input, corrupt ZIP, >8 MiB input, duplicate ZIP entries,
@@ -19,7 +19,7 @@
 
 use std::io::{Cursor, Read, Write};
 
-use merge_core::{Error, Field, Rendered, Target, Template};
+use paperrun_core::{Error, Field, Rendered, Target, Template};
 use serde_json::{Value, json};
 use zip::write::SimpleFileOptions;
 use zip::{CompressionMethod, ZipArchive, ZipWriter};
@@ -1092,8 +1092,8 @@ fn rejects_overlapping_signing_targets() {
 
 #[test]
 fn convert_options_is_cached_and_renders_bundled_liberation_fonts() {
-    let first = merge_core::convert_options();
-    let second = merge_core::convert_options();
+    let first = paperrun_core::convert_options();
+    let second = paperrun_core::convert_options();
     assert!(std::ptr::eq(first, second));
 
     for family in ["Liberation Serif", "Liberation Sans"] {

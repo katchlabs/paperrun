@@ -197,13 +197,13 @@ fn web(router: Router<Pool>, root: PathBuf) -> io::Result<Router<Pool>> {
         ("/style.css", "style.css", "text/css; charset=utf-8"),
         ("/start.js", "start.js", "text/javascript"),
         (
-            "/merge_playground.js",
-            "merge_playground.js",
+            "/paperrun_playground.js",
+            "paperrun_playground.js",
             "text/javascript",
         ),
         (
-            "/merge_playground_bg.wasm",
-            "merge_playground_bg.wasm",
+            "/paperrun_playground_bg.wasm",
+            "paperrun_playground_bg.wasm",
             "application/wasm",
         ),
     ] {
@@ -303,7 +303,7 @@ pub async fn serve(
         .layer(middleware::from_fn_with_state(policy, guard))
         .layer(middleware::from_fn(headers));
     let socket = tokio::net::TcpListener::bind(bind).await?;
-    eprintln!("Merge Lab listening on http://{}", socket.local_addr()?);
+    eprintln!("PaperRun listening on http://{}", socket.local_addr()?);
     axum::serve(socket, app)
         .with_graceful_shutdown(shutdown())
         .await

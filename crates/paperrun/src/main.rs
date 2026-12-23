@@ -1,4 +1,4 @@
-//! CLI and HTTP host for Merge Lab. Files are written only by the local CLI.
+//! CLI and HTTP host for PaperRun. Files are written only by the local CLI.
 mod author;
 mod engine;
 mod example;
@@ -23,7 +23,7 @@ type Result<T = ()> = std::result::Result<T, Box<dyn Error>>;
 
 #[derive(Parser)]
 #[command(
-    name = "merge-lab",
+    name = "paperrun",
     version,
     about = "Merge JSON into Word templates and render PDFs locally."
 )]

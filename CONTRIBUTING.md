@@ -1,4 +1,4 @@
-# Contributing to Merge Lab
+# Contributing to PaperRun
 
 Start from a clean checkout with [rustup](https://rustup.rs/) and a platform C toolchain. The workspace pins Rust 1.96.0, Clippy, rustfmt and wasm32-unknown-unknown. Cargo installs the toolchain components on first use.
 
@@ -22,7 +22,7 @@ This runs the following checks. CI uses the same entry point on Linux and macOS.
 | --- | --- |
 | `cargo fmt --all -- --check` | Format all Rust packages with the pinned toolchain. |
 | `cargo clippy --workspace --all-targets --locked -- -D warnings` | Treat warnings as failures in libraries, binaries, tests and build tooling. |
-| `cargo clippy -p merge-playground --target wasm32-unknown-unknown --locked -- -D warnings` | Lint code gated to the actual browser target. |
+| `cargo clippy -p paperrun-playground --target wasm32-unknown-unknown --locked -- -D warnings` | Lint code gated to the actual browser target. |
 | `cargo test --workspace --locked` | Exercise real DOCX, PDF, subprocess, CLI and HTTP behavior. |
 | Rustdoc with warnings denied | Keep public types and links accurate. |
 | `cargo notices` | Generate notices from the locked sources. Investigate missing license texts. |
@@ -44,9 +44,9 @@ Align shared dependencies in the root Cargo.toml. Update wasm-bindgen and wasm-b
 
 | Directory | Responsibility |
 | --- | --- |
-| crates/merge-contract | Shared types for the API, signing coordinates, placements and strict JSON validation. Keep this crate portable to Wasm. |
-| crates/merge-core | Validate the package, compile the dialect, merge Word and return layout coordinates. No network or service state. |
-| crates/merge-lab | CLI, HTTP, worker protocol, visual edit planning, independent PDF verification and sample generator. |
+| crates/paperrun-contract | Shared types for the API, signing coordinates, placements and strict JSON validation. Keep this crate portable to Wasm. |
+| crates/paperrun-core | Validate the package, compile the dialect, merge Word and return layout coordinates. No network or service state. |
+| crates/paperrun | CLI, HTTP, worker protocol, visual edit planning, independent PDF verification and sample generator. |
 | playground | Rust/Wasm browser client and its HTML and CSS. Keep the demo usable without third-party scripts, fonts or analytics. |
 | xtask | Reproducible developer commands. Generated artifacts stay under target. |
 | examples | Fictional data only. Generate matching DOCX samples with the example command. |

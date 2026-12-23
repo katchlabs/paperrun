@@ -1,6 +1,6 @@
 # Release checklist
 
-Run this in the standalone Merge Lab repository. Release the reviewed source tree only. The repository must not share history with a private application.
+Run this in the standalone PaperRun repository. Release the reviewed source tree only. The repository must not share history with a private application.
 
 1. Verify the repository owner, project name, release version and public visibility decision. Confirm the release rights to source, sample data, screenshots and fonts. Review LICENSE, NOTICE, THIRD_PARTY.md and the locked crate graph.
 2. Check that the working tree contains only intended source files. Exclude secrets, logs, uploads, real Word files, rendered documents, local credentials and build caches. Inspect the **entire** history of any public remote before publishing.
@@ -17,8 +17,8 @@ The Cargo packages have `publish = false`. The release unit is a Git repository.
 After an approved commit, generate a snapshot from Git's tracked tree.
 
 ```sh
-git archive --format=zip --prefix=merge-lab/ -o ../merge-lab.zip HEAD
-shasum -a 256 ../merge-lab.zip > ../merge-lab.zip.sha256
+git archive --format=zip --prefix=paperrun/ -o ../paperrun.zip HEAD
+shasum -a 256 ../paperrun.zip > ../paperrun.zip.sha256
 ```
 
 Keep the archive outside the source tree. Test from that artifact before sharing it.

@@ -1342,65 +1342,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "merge-contract"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "merge-core"
-version = "0.1.0"
-dependencies = [
- "docx-templating",
- "docxide-pdf",
- "flate2",
- "image",
- "merge-contract",
- "png",
- "roxmltree",
- "serde",
- "serde_json",
- "sha2",
- "zip",
-]
-
-[[package]]
-name = "merge-lab"
-version = "0.1.0"
-dependencies = [
- "axum",
- "base64 0.22.1",
- "clap",
- "docxide-pdf",
- "hayro",
- "merge-contract",
- "merge-core",
- "quick-xml",
- "reqwest",
- "roxmltree",
- "serde",
- "serde_json",
- "sha2",
- "subtle",
- "tokio",
- "zip",
-]
-
-[[package]]
-name = "merge-playground"
-version = "0.1.0"
-dependencies = [
- "js-sys",
- "merge-contract",
- "serde_json",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
-]
-
-[[package]]
 name = "mime"
 version = "0.3.18"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1518,6 +1459,65 @@ name = "once_cell_polyfill"
 version = "1.70.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
+
+[[package]]
+name = "paperrun"
+version = "0.1.0-rc.1"
+dependencies = [
+ "axum",
+ "base64 0.22.1",
+ "clap",
+ "docxide-pdf",
+ "hayro",
+ "paperrun-contract",
+ "paperrun-core",
+ "quick-xml",
+ "reqwest",
+ "roxmltree",
+ "serde",
+ "serde_json",
+ "sha2",
+ "subtle",
+ "tokio",
+ "zip",
+]
+
+[[package]]
+name = "paperrun-contract"
+version = "0.1.0-rc.1"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "paperrun-core"
+version = "0.1.0-rc.1"
+dependencies = [
+ "docx-templating",
+ "docxide-pdf",
+ "flate2",
+ "image",
+ "paperrun-contract",
+ "png",
+ "roxmltree",
+ "serde",
+ "serde_json",
+ "sha2",
+ "zip",
+]
+
+[[package]]
+name = "paperrun-playground"
+version = "0.1.0-rc.1"
+dependencies = [
+ "js-sys",
+ "paperrun-contract",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
+]
 
 [[package]]
 name = "pbkdf2"
@@ -2590,7 +2590,7 @@ checksum = "3ad82d2a33cdc9674dc7465672f271e096168fcdbe0f799d9e6db8c5892679dc"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 dependencies = [
  "serde_json",
  "wasm-bindgen-cli-support",

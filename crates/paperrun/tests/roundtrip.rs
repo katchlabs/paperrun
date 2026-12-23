@@ -15,7 +15,7 @@ use std::{
 };
 use zip::ZipArchive;
 
-const PROGRAM: &str = env!("CARGO_BIN_EXE_merge-lab");
+const PROGRAM: &str = env!("CARGO_BIN_EXE_paperrun");
 const SAMPLE: &str = include_str!("../../../examples/data.json");
 
 struct Server {
@@ -50,7 +50,7 @@ impl Server {
         stderr.read_line(&mut message).expect("listen address");
         let url = message
             .trim()
-            .strip_prefix("Merge Lab listening on ")
+            .strip_prefix("PaperRun listening on ")
             .expect("boot without diagnostics")
             .to_owned();
         let client = Client::builder()

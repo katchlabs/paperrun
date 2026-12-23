@@ -45,7 +45,7 @@ pub fn write(target: &Path) -> Result {
         .ok_or("invalid cargo metadata")?;
     let mut grouped: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut out = String::from(
-        "Merge Lab third-party licenses\n\nResolved packages, including development and target-specific dependencies.\nSee also LICENSE, NOTICE and the Liberation fonts license in assets/fonts/OFL.txt.\n\n",
+        "PaperRun third-party licenses\n\nResolved packages, including development and target-specific dependencies.\nSee also LICENSE, NOTICE and the Liberation fonts license in assets/fonts/OFL.txt.\n\n",
     );
     for package in packages.iter().filter(|p| !p["source"].is_null()) {
         let name = package["name"].as_str().ok_or("package name missing")?;

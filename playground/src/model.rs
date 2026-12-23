@@ -1,8 +1,8 @@
-use merge_contract::{Edit, Kind, Mapping};
+use paperrun_contract::{Edit, Kind, Mapping};
 use serde_json::Value;
 use web_sys::Blob;
 
-pub type Preview = merge_contract::Preview<f64>;
+pub type Preview = paperrun_contract::Preview<f64>;
 
 #[derive(Clone, Default)]
 pub struct Document {

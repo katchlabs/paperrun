@@ -1,4 +1,4 @@
-//! Error types for `merge-core`.
+//! Error types for `paperrun-core`.
 
 use std::fmt;
 

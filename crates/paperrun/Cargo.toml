@@ -1,5 +1,5 @@
 [package]
-name = "merge-lab"
+name = "paperrun"
 edition.workspace = true
 version.workspace = true
 rust-version.workspace = true
@@ -16,8 +16,8 @@ base64 = "0.22"
 clap = { version = "4.5", features = ["derive", "env"] }
 docxide-pdf.workspace = true
 hayro = "0.10"
-merge-contract.workspace = true
-merge-core.workspace = true
+paperrun-contract.workspace = true
+paperrun-core.workspace = true
 quick-xml = "0.42"
 roxmltree.workspace = true
 serde.workspace = true

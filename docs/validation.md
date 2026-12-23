@@ -28,10 +28,10 @@ To produce a separate bundle using the CLI, run the following commands.
 
 ```sh
 cargo build --release --locked
-target/release/merge-lab example target/proof
-target/release/merge-lab render target/proof/template.docx target/proof/data.json -o target/proof/proof.zip
+target/release/paperrun example target/proof
+target/release/paperrun render target/proof/template.docx target/proof/data.json -o target/proof/proof.zip
 unzip target/proof/proof.zip -d target/proof/result
 (cd target/proof/result && shasum -a 256 document.docx document.pdf && cat manifest.json)
 ```
 
-Use a new folder for each run. The black-box tests in [roundtrip.rs](../crates/merge-lab/tests/roundtrip.rs) check digests automatically and drive the actual HTTP listener, subprocess and CLI. The core tests in [end_to_end.rs](../crates/merge-core/tests/end_to_end.rs) build fixtures in memory. Keep test inputs independent of local Office installations.
+Use a new folder for each run. The black-box tests in [roundtrip.rs](../crates/paperrun/tests/roundtrip.rs) check digests automatically and drive the actual HTTP listener, subprocess and CLI. The core tests in [end_to_end.rs](../crates/paperrun-core/tests/end_to_end.rs) build fixtures in memory. Keep test inputs independent of local Office installations.

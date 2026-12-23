@@ -13,28 +13,28 @@ COPY playground playground
 # Archive timestamps may predate the cache. Rebuild our own crates on
 # source changes, including include_bytes! assets, while retaining dependencies.
 RUN --mount=type=cache,target=/usr/local/cargo/registry \
-    --mount=type=cache,id=merge-lab-1.96-${TARGETARCH},target=/build/target,sharing=locked \
+    --mount=type=cache,id=paperrun-1.96-${TARGETARCH},target=/build/target,sharing=locked \
     cargo clean --workspace --locked --release && \
     cargo clean --workspace --locked --release --target wasm32-unknown-unknown && \
     rm -rf target/playground && \
-    cargo build --locked --release -j 4 -p merge-lab -p xtask && \
+    cargo build --locked --release -j 4 -p paperrun -p xtask && \
     cargo web && cargo notices && \
     mkdir -p /dist && \
-    cp target/release/merge-lab target/THIRD-PARTY-NOTICES.txt /dist/ && \
+    cp target/release/paperrun target/THIRD-PARTY-NOTICES.txt /dist/ && \
     cp -r target/playground /dist/web
 
 FROM debian:bookworm-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS runtime
-WORKDIR /opt/merge-lab
-COPY --from=build /dist/merge-lab /usr/local/bin/merge-lab
+WORKDIR /opt/paperrun
+COPY --from=build /dist/paperrun /usr/local/bin/paperrun
 COPY --from=build /dist/THIRD-PARTY-NOTICES.txt ./
 COPY LICENSE NOTICE THIRD_PARTY.md ./
 COPY assets/fonts/OFL.txt ./assets/fonts/OFL.txt
 USER 65532:65532
 ENV MERGE_BIND=0.0.0.0:7878
 EXPOSE 7878
-ENTRYPOINT ["merge-lab"]
+ENTRYPOINT ["paperrun"]
 CMD ["serve"]
 
 FROM runtime AS playground
 COPY --from=build /dist/web ./web
-CMD ["serve","--web-root","/opt/merge-lab/web","--allow-unauthenticated"]
+CMD ["serve","--web-root","/opt/paperrun/web","--allow-unauthenticated"]

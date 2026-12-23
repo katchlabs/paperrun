@@ -1,5 +1,5 @@
 //! Process boundaries use length-prefixed headers and bytes, never files.
-pub use merge_core::sha256_hex as digest;
+pub use paperrun_core::sha256_hex as digest;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
@@ -74,5 +74,5 @@ pub struct Outcome {
 }
 
 pub fn json(input: &[u8]) -> Result<Value> {
-    merge_contract::parse_object(input).map_err(Failure::invalid)
+    paperrun_contract::parse_object(input).map_err(Failure::invalid)
 }

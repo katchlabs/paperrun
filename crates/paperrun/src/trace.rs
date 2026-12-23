@@ -7,7 +7,7 @@ use docxide_pdf::{
     convert,
     display::{Color, Item, Matrix},
 };
-use merge_contract::{Kind, Mapping, Region};
+use paperrun_contract::{Kind, Mapping, Region};
 use serde_json::Value;
 use std::collections::BTreeMap;
 
@@ -155,7 +155,7 @@ pub fn geometry(
     data: &Value,
 ) -> Result<Vec<Region>> {
     let mut hits = Hits::new();
-    let display = convert(&colored(merged)?, merge_core::convert_options())
+    let display = convert(&colored(merged)?, paperrun_core::convert_options())
         .map_err(|_| Failure::internal())?
         .display
         .ok_or_else(Failure::internal)?;

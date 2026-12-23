@@ -32,7 +32,7 @@ use sha2::{Digest, Sha256};
 pub use crate::error::Error;
 pub use crate::layout::convert_options;
 use crate::syntax::CompiledPlan;
-pub use merge_contract::{Field, Target};
+pub use paperrun_contract::{Field, Target};
 
 /// Lowercase SHA-256 used for template identity and the output manifest.
 #[must_use]

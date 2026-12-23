@@ -1,18 +1,24 @@
-# Merge Lab
+# PaperRun
 
-Turn a Word document and JSON into an editable DOCX, a PDF and signing coordinates that follow the text as it reflows. Keep the layout in Word. Run the merge on your machine or behind your own HTTP API.
+**Turn paperwork into an API.** PaperRun is a Rust document engine for applications and agents. Give it a Word template and JSON. Get back an editable DOCX, a PDF and the signing coordinates for that exact PDF.
 
-**Try it with Docker Compose.** From the project directory, run
+Keep the agreement in Word. Bind fields once, choose clauses with conditionals and repeat table rows for each record. When a schedule grows from three rows to sixty, the signing fields follow the text onto the right page.
+
+## Try it locally
+
+Clone the repository and start the playground with Docker Compose.
 
 ```sh
+git clone https://github.com/katchlabs/paperrun.git
+cd paperrun
 docker compose up --build
 ```
 
 Open **[localhost:7878](http://127.0.0.1:7878/)** when the server is listening. The first build downloads and compiles dependencies. Stop with Ctrl+C, then use `docker compose down` to remove the container.
 
-**Prefer Rust?** With [rustup](https://rustup.rs/) and a native build toolchain installed, run `cargo play`. The pinned toolchain installs the WebAssembly target. No account, API key, Microsoft Office, LibreOffice, Node or Python is needed for either route.
+**Prefer Rust?** With [rustup](https://rustup.rs/) and a native build toolchain installed, run `cargo play` from the repository root. The pinned toolchain installs the WebAssembly target. Both routes run locally without an account, API key, office suite or external rendering service.
 
-![Merge Lab playground showing fields placed in an agreement and signing areas for two recipients](docs/images/playground.png)
+![PaperRun playground showing fields placed in an agreement and signing areas for two recipients](docs/images/playground.png)
 
 ## A one-minute tour
 
@@ -22,6 +28,16 @@ Open **[localhost:7878](http://127.0.0.1:7878/)** when the server is listening. 
 4. Choose **All outputs**. Open the ZIP and compare the editable Word file, PDF and field manifest.
 
 The green and blue guides belong to the playground. The PDF has blank space for signatures. No document is sent for signing.
+
+## Automate document preparation
+
+An application or agent can use the [HTTP API](docs/api.md#prepare-a-document-programmatically) or CLI without opening the editor.
+
+1. **Inspect** a DOCX to get its digest, paragraph text and existing fields.
+2. **Prepare** a reusable template by mapping selected text ranges to data keys and signing roles. Review the mapping and sample outputs before approving the template.
+3. **Render** the reviewed template once per record. Supply the data as JSON. Your application controls concurrency, approvals and delivery.
+
+The engine needs no language model. The same template works in the playground, CLI and API.
 
 ## Make a template
 
@@ -82,12 +98,12 @@ Add `?format=pdf`, `?format=docx` or `?format=manifest` to request just one outp
 
 ```sh
 cargo build --release --locked
-target/release/merge-lab example sample
-target/release/merge-lab inspect sample/template.docx
-target/release/merge-lab render sample/template.docx sample/data.json -o sample/result.zip
+target/release/paperrun example sample
+target/release/paperrun inspect sample/template.docx
+target/release/paperrun render sample/template.docx sample/data.json -o sample/result.zip
 ```
 
-The CLI refuses to overwrite files. For API-only mode, run `target/release/merge-lab serve`. The API binds to loopback by default. See [operations](docs/operations.md) for authentication, limits and deployment.
+The CLI refuses to overwrite files. For API-only mode, run `target/release/paperrun serve`. The API binds to loopback by default. See [operations](docs/operations.md) for authentication, limits and deployment.
 
 ## Know the boundaries
 
@@ -103,4 +119,4 @@ The service is stateless across requests apart from an in-memory template cache.
 - [Security reporting](SECURITY.md) and [test strategy](docs/validation.md)
 - [Apache-2.0](LICENSE) · [NOTICE](NOTICE) · [Third-party components and font licenses](THIRD_PARTY.md)
 
-The engine, CLI, service and playground behavior are written in Rust. The playground uses HTML, CSS and generated WebAssembly bindings. Merge Lab builds on [docx-templating](https://crates.io/crates/docx-templating), [docxide-pdf](https://github.com/sverrejb/docxide-pdf) and [Hayro](https://github.com/LaurenzV/hayro).
+The engine, CLI, service and playground behavior are written in Rust. The playground uses HTML, CSS and generated WebAssembly bindings. PaperRun builds on [docx-templating](https://crates.io/crates/docx-templating), [docxide-pdf](https://github.com/sverrejb/docxide-pdf) and [Hayro](https://github.com/LaurenzV/hayro).

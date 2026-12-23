@@ -6,7 +6,7 @@ use std::{
     ops::Range,
 };
 
-use merge_contract::{Edit, Kind, Mapping};
+use paperrun_contract::{Edit, Kind, Mapping};
 use roxmltree::{Document, Node};
 use serde::Serialize;
 use zip::{ZipArchive, ZipWriter, write::SimpleFileOptions};

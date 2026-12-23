@@ -3,7 +3,7 @@ use crate::{
     model::{self, Document, Preview, Rect, Tool},
     select, state, status, target, text,
 };
-use merge_contract::Kind;
+use paperrun_contract::Kind;
 use wasm_bindgen::JsCast;
 use web_sys::{
     DragEvent, HtmlButtonElement, HtmlElement, HtmlImageElement, HtmlInputElement, MouseEvent,
@@ -386,7 +386,7 @@ pub fn choose_blank(index: usize) {
     commit_drop(tool, edit);
 }
 
-fn commit_drop(tool: Tool, edit: merge_contract::Edit) {
+fn commit_drop(tool: Tool, edit: paperrun_contract::Edit) {
     let mut doc = state(|s| {
         s.plain = false;
         s.doc.clone()

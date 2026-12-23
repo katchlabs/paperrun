@@ -10,7 +10,7 @@
 !crates/*/Cargo.toml
 !crates/*/src/
 !crates/*/src/*.rs
-!crates/merge-lab/src/textbox.xml
+!crates/paperrun/src/textbox.xml
 !crates/*/tests/
 !crates/*/tests/*.rs
 !playground/

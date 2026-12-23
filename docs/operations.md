@@ -1,4 +1,4 @@
-# Build and operate Merge Lab
+# Build and operate PaperRun
 
 ## Entry points
 
@@ -7,7 +7,7 @@
 | `docker compose up --build` | Local playground and API, published on 127.0.0.1:7878 |
 | `cargo play` | Native server plus the compiled Rust/Wasm client |
 | `cargo play --bind 127.0.0.1:8787` | Playground on a different port |
-| `cargo build --release --locked` | The native `merge-lab` binary |
+| `cargo build --release --locked` | The native `paperrun` binary |
 | `cargo web` | Static files in `target/playground` |
 | `cargo notices` | Third-party license bundle for redistribution |
 | `cargo verify` | Format, lint, tests, docs, dependency notices and playground compilation |
@@ -19,11 +19,11 @@ The first build requires network access for toolchains and dependencies. After t
 Build the runtime target with no browser assets. This target requires an explicit bearer token to bind to the container network.
 
 ```sh
-docker build --target runtime -t merge-lab:local .
+docker build --target runtime -t paperrun:local .
 export MERGE_TOKEN="$(openssl rand -hex 32)"
 docker run --rm --init --read-only --cap-drop=ALL --security-opt=no-new-privileges \
   --memory=1g --cpus=2 --pids-limit=96 -e MERGE_TOKEN \
-  -p 127.0.0.1:8787:7878 merge-lab:local
+  -p 127.0.0.1:8787:7878 paperrun:local
 ```
 
 Use the same token in your caller's Authorization header. In a deployment, supply it through your platform's secret manager. Keep traffic private. Terminate TLS at your gateway and enforce authentication, tenant permissions, per-caller rate limits, request-body limits and timeouts there. Do not expose the demonstration container or run a public upload endpoint with only this shared secret.

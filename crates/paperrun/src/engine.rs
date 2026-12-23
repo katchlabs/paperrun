@@ -9,8 +9,8 @@ use hayro::{
     PixmapSettings, RenderCache, RenderSettings, hayro_interpret::InterpreterSettings,
     hayro_syntax::Pdf, vello_cpu::color::palette::css::WHITE,
 };
-use merge_contract::{Manifest, Mapping, PageSize, Preview};
-use merge_core::{Rendered, Template};
+use paperrun_contract::{Manifest, Mapping, PageSize, Preview};
+use paperrun_core::{Rendered, Template};
 use serde_json::json;
 use zip::{ZipWriter, write::SimpleFileOptions};
 
@@ -28,7 +28,7 @@ pub struct Engine {
 fn encode(v: &impl serde::Serialize) -> Result<Vec<u8>> {
     serde_json::to_vec(v).map_err(|_| Failure::internal())
 }
-fn rejected(e: merge_core::Error) -> Failure {
+fn rejected(e: paperrun_core::Error) -> Failure {
     Failure::new("document_rejected", e.to_string())
 }
 
@@ -96,7 +96,7 @@ impl Engine {
         } = result;
         let manifest = Manifest {
             schema_version: 1,
-            engine: concat!("merge-lab/", env!("CARGO_PKG_VERSION")).into(),
+            engine: concat!(env!("CARGO_PKG_NAME"), "/", env!("CARGO_PKG_VERSION")).into(),
             template_sha256: digest(source),
             input_sha256: digest(&encode(&request.data)?),
             pdf_sha256: digest(&pdf),

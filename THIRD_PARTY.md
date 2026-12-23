@@ -1,6 +1,6 @@
 # Third-party components
 
-Merge Lab's own source is under Apache-2.0. The upstream projects retain their own copyrights and licenses. Dependencies are consumed as crates and pinned in [Cargo.lock](Cargo.lock).
+PaperRun's own source is under Apache-2.0. The upstream projects retain their own copyrights and licenses. Dependencies are consumed as crates and pinned in [Cargo.lock](Cargo.lock).
 
 | Component | Responsibility | Upstream license |
 | --- | --- | --- |

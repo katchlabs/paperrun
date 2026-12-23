@@ -1,6 +1,6 @@
 [package]
-name = "merge-contract"
-description = "Shared types and strict JSON parsing for the Merge Lab API and playground"
+name = "paperrun-contract"
+description = "Shared types and strict JSON parsing for the PaperRun API and playground"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -25,8 +25,8 @@ jobs:
         run: cargo verify
       - name: Create an example from the public CLI
         run: |
-          cargo run --locked --release -p merge-lab -- example target/sample
-          target/release/merge-lab render target/sample/template.docx target/sample/data.json -o target/result.zip
+          cargo run --locked --release -p paperrun -- example target/sample
+          target/release/paperrun render target/sample/template.docx target/sample/data.json -o target/result.zip
           unzip -t target/result.zip
 
   dependencies:
@@ -53,7 +53,7 @@ jobs:
           docker compose up --build -d
           base=http://127.0.0.1:7878
           curl --retry 10 --retry-connrefused --fail --silent --show-error "$base/health"
-          curl --fail --silent --show-error "$base/merge_playground_bg.wasm" -o /tmp/ui.wasm
+          curl --fail --silent --show-error "$base/paperrun_playground_bg.wasm" -o /tmp/ui.wasm
           curl --fail --silent --show-error "$base/examples/template.docx" -o /tmp/template.docx
           curl --fail --silent --show-error -F template=@/tmp/template.docx -F 'data=<examples/data.json' "$base/v1/render" -o /tmp/bundle.zip
           unzip -t /tmp/bundle.zip

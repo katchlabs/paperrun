@@ -24,7 +24,7 @@ fn build_web(target: &Path) -> Result<PathBuf> {
         "--release",
         "--locked",
         "-p",
-        "merge-playground",
+        "paperrun-playground",
         "--target",
         WEB_TARGET,
     ])?;
@@ -37,7 +37,7 @@ fn build_web(target: &Path) -> Result<PathBuf> {
         .input_path(
             target
                 .join(WEB_TARGET)
-                .join("release/merge_playground.wasm"),
+                .join("release/paperrun_playground.wasm"),
         )
         .web(true)?
         .omit_default_module_path(false)
@@ -45,7 +45,7 @@ fn build_web(target: &Path) -> Result<PathBuf> {
         .generate(&assets)?;
     fs::write(
         assets.join("start.js"),
-        "import init from './merge_playground.js';\nawait init();\n",
+        "import init from './paperrun_playground.js';\nawait init();\n",
     )?;
     Ok(assets)
 }
@@ -64,7 +64,7 @@ fn verify(target: &Path) -> Result {
     cargo(&[
         "clippy",
         "-p",
-        "merge-playground",
+        "paperrun-playground",
         "--locked",
         "--target",
         WEB_TARGET,
@@ -116,11 +116,11 @@ fn main() -> Result {
         }
         Some("play") => {
             let assets = build_web(&target)?;
-            cargo(&["build", "--release", "--locked", "-p", "merge-lab"])?;
+            cargo(&["build", "--release", "--locked", "-p", "paperrun"])?;
             let mut server = Command::new(
                 target
                     .join("release")
-                    .join(format!("merge-lab{}", env::consts::EXE_SUFFIX)),
+                    .join(format!("paperrun{}", env::consts::EXE_SUFFIX)),
             );
             server.args(["serve", "--web-root"]).arg(assets).args(args);
             #[cfg(unix)]

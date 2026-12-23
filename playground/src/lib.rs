@@ -328,7 +328,7 @@ fn click(e: Event) {
         "upload" => id("file").click(),
         "close" => dialog().close(),
         "edit" | "request" | "help" => show_dialog(&btn.id()),
-        "apply" => match merge_contract::parse_object(editor().value().as_bytes()) {
+        "apply" => match paperrun_contract::parse_object(editor().value().as_bytes()) {
             Ok(v) => apply_data(v),
             Err(message) => text(&id("issue"), message),
         },
