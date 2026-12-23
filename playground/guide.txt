@@ -1,0 +1,20 @@
+Value
+{{investor.name}}
+
+Conditional paragraph
+{% if investor.entity %}
+Represented by an authorized signer.
+{% else %}
+Individual investor.
+{% endif %}
+
+Repeat a row
+{% for row in exhibits %}
+{{row.ref}}    {{row.title}}
+{% endfor %}
+
+Signing areas, one per paragraph
+{% signature investor width=195 height=40 %}
+{% date investor %}
+
+Signatures reserve space. No document is sent for signing.

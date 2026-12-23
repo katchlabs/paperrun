@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Merge Lab · Word template playground</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/start.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect width="36" height="36" rx="9" fill="#13493f" />
+          <path d="M8 13 18 7l10 6-10 6Z" fill="#F3FFF8" />
+          <path
+            d="m8 18 10 6 10-6m-20 5 10 6 10-6"
+            stroke="#9cd7bc"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <h1>Merge Lab</h1>
+        <span>Playground</span>
+      </div>
+      <div class="actions">
+        <button id="request" data-testid="api" class="quiet">View API</button>
+        <button id="upload" data-testid="upload">Open DOCX</button>
+        <input type="file" id="file" data-testid="file" accept=".docx" hidden />
+        <div class="export">
+          <button
+            id="downloads"
+            class="primary"
+            data-testid="downloads"
+            aria-haspopup="true"
+            aria-expanded="false"
+            disabled
+          >
+            Download <span>⌄</span>
+          </button>
+          <div id="menu" hidden>
+            <button data-save="template" data-testid="save-template">Word template</button>
+            <button data-save="docx" data-testid="save-docx">Filled Word file</button>
+            <button data-save="pdf" data-testid="save-pdf">PDF proof</button>
+            <button data-save="manifest" data-testid="save-manifest">Field manifest</button>
+            <button data-save="bundle" data-testid="save-bundle">All outputs (.zip)</button>
+            <button data-save="inputs" data-testid="save-inputs">Input JSON</button>
+            <button data-save="mapping" id="mapping" data-testid="save-mapping">
+              Placement JSON
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <section class="file">
+          <div class="between">
+            <label for="example">Document</label
+            ><button class="link" id="reset" data-testid="reset">Reset</button>
+          </div>
+          <select id="example" data-testid="example" aria-label="Example">
+            <option value="design">Place fields on an agreement</option>
+            <option value="merge">Conditional clauses &amp; table rows</option>
+            <option id="custom" value="custom" hidden>Uploaded DOCX</option>
+          </select>
+        </section>
+        <section class="palette">
+          <div class="between">
+            <h2 id="title">Merge fields</h2>
+            <button class="link" id="edit" data-testid="edit">Edit JSON</button>
+          </div>
+          <p id="instructions">Drag a field to the page, or click a field and then a location.</p>
+          <div id="terms" data-testid="terms"></div>
+          <div id="signing">
+            <div class="between">
+              <h3>Signing fields</h3>
+              <select id="role" aria-label="Signing role" data-testid="role">
+                <option value="investor">Investor</option>
+                <option value="manager">Manager</option>
+              </select>
+            </div>
+            <div id="roles"></div>
+            <p>Use a whole blank line for each signing field.</p>
+          </div>
+          <div id="repeat" hidden>
+            <h3>Try different inputs</h3>
+            <label class="checkbox"
+              ><input type="checkbox" id="entity" data-testid="entity" /> Investor is an
+              entity</label
+            >
+            <button id="rows" data-testid="rows">Use 40 exhibits</button>
+          </div>
+        </section>
+        <div class="foot">
+          <span class="dot"></span>Local rendering <span class="spacer"></span
+          ><button class="link" id="help" data-testid="guide">Tag guide</button>
+        </div>
+      </aside>
+      <section class="desk" aria-label="Document preview">
+        <div class="bar">
+          <div class="switch">
+            <button id="guides" data-testid="guides" aria-pressed="true">Fields</button
+            ><button id="plain" data-testid="plain" aria-pressed="false">Preview</button>
+          </div>
+          <div class="pager">
+            <button id="prev" data-testid="previous" aria-label="Previous page">‹</button
+            ><span id="counter" data-testid="counter">Page 1</span
+            ><button id="next" data-testid="next" aria-label="Next page">›</button>
+          </div>
+          <div class="controls">
+            <button id="undo" data-testid="undo" aria-label="Undo" title="Undo" disabled>↶</button
+            ><button id="redo" data-testid="redo" aria-label="Redo" title="Redo" disabled>↷</button
+            ><button id="zoom" data-testid="zoom">Fit page</button>
+          </div>
+        </div>
+        <div id="error" data-testid="error" role="alert" hidden></div>
+        <div id="warning" data-testid="warning" hidden></div>
+        <div id="canvas">
+          <div id="paper" data-testid="sheet" hidden>
+            <img id="page" data-testid="preview" alt="Rendered PDF page" draggable="false" />
+            <div id="overlay"></div>
+            <div id="hint" hidden></div>
+          </div>
+          <div id="loading" role="status">Rendering the example…</div>
+        </div>
+        <div class="foot">
+          <span id="state" data-testid="status" role="status">Loading the document…</span
+          ><button id="remove" class="link" data-testid="remove" hidden>Remove field</button
+          ><small id="time"></small>
+        </div>
+      </section>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <div class="between">
+        <h2 id="dialog-title">Merge data</h2>
+        <button id="close" aria-label="Close" class="quiet">×</button>
+      </div>
+      <p id="reason"></p>
+      <textarea
+        id="json"
+        data-testid="json"
+        spellcheck="false"
+        aria-label="Merge data"
+        rows="15"
+      ></textarea>
+      <pre id="snippet" hidden></pre>
+      <div id="issue" data-testid="input-error" role="alert"></div>
+      <div class="end">
+        <button id="apply" data-testid="apply" class="primary">Apply changes</button>
+      </div>
+    </dialog>
+  </body>
+</html>

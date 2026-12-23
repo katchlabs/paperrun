@@ -1,0 +1,16 @@
+# An SPDX expression must resolve completely using this list.
+[licenses]
+allow = ["Apache-2.0", "MIT", "MIT-0", "BSD-2-Clause", "BSD-3-Clause", "Unicode-3.0", "Zlib", "IJG", "bzip2-1.0.6"]
+confidence-threshold = 0.93
+
+[advisories]
+yanked = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+allow-wildcard-paths = true

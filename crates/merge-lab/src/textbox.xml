@@ -1,0 +1,29 @@
+<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:v="urn:schemas-microsoft-com:vml"
+ xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"
+ xmlns:wps="http://schemas.microsoft.com/office/word/2010/wordprocessingShape"
+ xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">
+ <mc:Choice Requires="wps">
+  <w:drawing>
+   <wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="251658240" behindDoc="0" locked="0" layoutInCell="0" allowOverlap="1">
+    <wp:simplePos x="0" y="0"/>
+    <wp:positionH relativeFrom="page"><wp:posOffset>{x}</wp:posOffset></wp:positionH>
+    <wp:positionV relativeFrom="page"><wp:posOffset>{y}</wp:posOffset></wp:positionV>
+    <wp:extent cx="{w}" cy="609600"/><wp:wrapNone/>
+    <wp:docPr id="{id}" name="MergeField{id}"/>
+    <a:graphic><a:graphicData uri="http://schemas.microsoft.com/office/word/2010/wordprocessingShape">
+     <wps:wsp><wps:cNvSpPr txBox="1"/>
+      <wps:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{w}" cy="609600"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></wps:spPr>
+      <wps:txbx>{content}</wps:txbx><wps:bodyPr lIns="0" rIns="0" tIns="0" bIns="0" wrap="square"><a:spAutoFit/></wps:bodyPr>
+     </wps:wsp>
+    </a:graphicData></a:graphic>
+   </wp:anchor>
+  </w:drawing>
+ </mc:Choice>
+ <mc:Fallback>
+  <w:pict><v:shape id="MergeField{id}" type="#_x0000_t202" filled="f" stroked="f"
+   style="position:absolute;margin-left:{left}pt;margin-top:{top}pt;width:{width}pt;height:48pt;mso-position-horizontal-relative:page;mso-position-vertical-relative:page">
+   <v:textbox inset="0,0,0,0">{content}</v:textbox>
+  </v:shape></w:pict>
+ </mc:Fallback>
+</mc:AlternateContent>

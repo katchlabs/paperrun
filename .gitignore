@@ -1,0 +1,21 @@
+/target/
+/.artifacts/
+.DS_Store
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.p12
+
+# Local examples, uploads, render results and editor downloads.
+/sample/
+*.docx
+*.docm
+*.pdf
+*.zip
+/data.json
+/inspection.json
+/mapping.json
+/placements.json
+/manifest.json

@@ -1,0 +1,31 @@
+[package]
+name = "merge-lab"
+edition.workspace = true
+version.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Local-first HTTP and command-line tools for DOCX merge templates"
+
+[lints]
+workspace = true
+
+[dependencies]
+axum = { version = "0.8.9", features = ["multipart"] }
+base64 = "0.22"
+clap = { version = "4.5", features = ["derive", "env"] }
+docxide-pdf.workspace = true
+hayro = "0.10"
+merge-contract.workspace = true
+merge-core.workspace = true
+quick-xml = "0.42"
+roxmltree.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+subtle = "2"
+tokio = { version = "1", features = ["macros", "rt", "process", "signal", "time", "sync", "io-util", "net"] }
+zip.workspace = true
+
+[dev-dependencies]
+sha2.workspace = true
+reqwest = { version = "0.13", default-features = false, features = ["blocking", "json", "multipart"] }

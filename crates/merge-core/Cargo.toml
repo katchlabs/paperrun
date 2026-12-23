@@ -1,0 +1,24 @@
+[package]
+name = "merge-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish = false
+description = "Standalone DOCX template merge, signing-target reservation, and PDF layout verification engine"
+
+[dependencies]
+merge-contract.workspace = true
+docx-templating = { version = "=1.0.0", default-features = false }
+docxide-pdf.workspace = true
+flate2 = "1"
+image = { version = "0.25", default-features = false, features = ["png", "bmp", "jpeg", "gif", "tiff"] }
+png = "0.18"
+roxmltree.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,5 @@
+[alias]
+play = "run --release --locked -p xtask -- play"
+verify = "run --release --locked -p xtask -- verify"
+web = "run --release --locked -p xtask -- web"
+notices = "run --release --locked -p xtask -- notices"

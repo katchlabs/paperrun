@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.ttf binary
+*.png binary
+*.docx binary
+*.pdf binary
+*.woff2 binary
+# Keep the upstream license byte-for-byte, including its blank lines.
+assets/fonts/OFL.txt -text -whitespace

@@ -1,0 +1,6 @@
+curl --fail-with-body {origin}/v1/render \
+  -F 'template=@template.docx' \
+  -F 'data=<data.json' \
+  -o result.zip
+
+Inspect the ZIP for document.docx, document.pdf and manifest.json.

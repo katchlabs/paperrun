@@ -1,0 +1,12 @@
+{
+  "deal": { "name": "Redwood Growth" },
+  "series": { "name": "Orchard Series A" },
+  "investor": { "name": "Willow Ridge Partners", "entity": true },
+  "manager": { "name": "Northwind Capital" },
+  "effective_date": "16 December 2026",
+  "exhibits": [
+    { "ref": "A", "title": "Series supplement" },
+    { "ref": "B", "title": "Investor questionnaire" },
+    { "ref": "C", "title": "Manager acknowledgement" }
+  ]
+}
